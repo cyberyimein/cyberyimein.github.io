@@ -1,5 +1,5 @@
 (function () {
-    const FILE = './assets/data/roadmap.json?v=20261009-rag-agentic';
+    const FILE = './assets/data/roadmap.json?v=20261207-agics';
     const state = {
         data: null,
         lang: 'zh-CN',

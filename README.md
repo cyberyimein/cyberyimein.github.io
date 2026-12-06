@@ -13,6 +13,7 @@ This repository contains the source for my personal homepage. It presents a publ
 
 | Project | Summary | Tags | Links |
 | --- | --- | --- | --- |
+| Agics | An integrity gate CLI (`agcs`) for TypeScript/Vue and Python repositories, using G01–G11 gates, ratchet baselines, and spec coverage checks to prevent false-green tests. | Quality Gates / Ratchet Baseline / Agent Skill | [Repo](https://github.com/cyberyimein/agics) |
 | Pelago | A design and verification tool continuing TeaForge's PCL approach, keeping requirements, design, test preparation, and execution evidence in the host Git project. | Side B / Design & Verification / PCL | — |
 | Meganeura | A functional v0.1.0 Agent Runtime demo with REST/MCP capability delegation, an internal know-how vault, and a native macOS gateway for browser and Blender execution. | Agent Runtime / MCP / FastAPI / SwiftUI | [Repo](https://github.com/cyberyimein/Meganeura) |
 | Kabumemo | An AI-agent-built personal trading journal with trades, positions, funding groups, tax settlement, yield analytics, and mirrored JSON/SQLite storage, deployed through Apple Container. | Vibe Coding / Vue 3 / FastAPI / SQLite | [Repo](https://github.com/cyberyimein/kabumemo) |
@@ -26,6 +27,7 @@ This repository contains the source for my personal homepage. It presents a publ
 
 ### Current Focus
 
+- AGICS (v0.1.0): Public MIT release of the `agcs` quality and test gate CLI (G01–G11, ratchet baselines, spec checks, bundled skill). Next work covers real-repo calibration and Phase 2 dependency-graph gates (G12–G18).
 - PELAGO (v0.1.0, in development): Continues TeaForge's design and testing ideas while refining design/PCL/evidence review. Wander groups TeaForge → Pelago in an expandable stack, separate from the AnomaloHaris evolution branch.
 - MEGANEURA (v0.1.0): Public functional demo; backend, Web, and Gateway CI checks pass. Next work covers Blender recovery, native packaging, and production identity.
 - KABUMEMO (70%): An AI-agent-built trading journal now covering trades, positions, funds, tax, yield analytics, dual storage, and Apple Container deployment.

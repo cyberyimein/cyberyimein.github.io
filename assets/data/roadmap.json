@@ -707,6 +707,40 @@
                 "en-US": "Refine document hierarchy, header information, action placement, and long-table reading from actual review feedback.",
                 "ja-JP": "実際のレビュー指摘を基に、文書の階層、ヘッダー情報、操作の配置、長いテスト表の読み方を整える。"
             }
+        },
+        {
+            "id": "RM-P09",
+            "type": "project",
+            "version": "v0.1.0",
+            "content": {
+                "cn": "contents/projects/cn/agics.md",
+                "en": "contents/projects/en/agics.md",
+                "jp": "contents/projects/jp/agics.md"
+            },
+            "title": {
+                "zh-CN": "AGICS",
+                "en-US": "AGICS",
+                "ja-JP": "AGICS"
+            },
+            "desc": {
+                "zh-CN": "面向 TypeScript/Vue 与 Python 仓库的门禁完整性检查 CLI（agcs），以 G01–G11 门禁、棘轮基线与规格覆盖追踪防止假绿测试。",
+                "en-US": "An integrity gate CLI (agcs) for TypeScript/Vue and Python repositories, using G01–G11 gates, ratchet baselines, and spec coverage checks to prevent false-green tests.",
+                "ja-JP": "TypeScript/VueとPythonリポジトリ向けのゲート整合性チェックCLI（agcs）。G01–G11ゲート、ラチェットベースライン、仕様カバレッジ検証で偽の合格テストを防ぐ。"
+            },
+            "percent": null,
+            "status": "progress",
+            "statusReason": {
+                "zh-CN": "v0.1.0 已以 MIT 协议公开，CI 与 342 条测试及自身 agcs 全量门禁检查通过。",
+                "en-US": "v0.1.0 is public under the MIT License; CI, 342 tests, and self-hosted agcs checks pass.",
+                "ja-JP": "v0.1.0をMITライセンスで公開し、CI、342件のテスト、自身のagcs全ゲート検査を通過。"
+            },
+            "currentFocus": {
+                "zh-CN": "在更多真实仓库上校准静态规则误报率，并推进 Phase 2 依赖图门禁（G12–G18）与 Git Hook 集成。",
+                "en-US": "Calibrate static-gate false positives on more real repositories and build Phase 2 dependency-graph gates (G12–G18) with Git hook integration.",
+                "ja-JP": "実在リポジトリで静的ゲートの誤検知をキャリブレーションし、Phase 2の依存グラフ系ゲート（G12–G18）とGitフック連携を進める。"
+            },
+            "featured": false,
+            "github": "https://github.com/cyberyimein/agics"
         }
     ]
 }

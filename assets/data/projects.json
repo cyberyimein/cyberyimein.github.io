@@ -1,5 +1,52 @@
 [
 	{
+		"id": "agics",
+		"content": {
+			"cn": "contents/projects/cn/agics.md",
+			"en": "contents/projects/en/agics.md",
+			"jp": "contents/projects/jp/agics.md"
+		},
+		"name": {
+			"zh-CN": "Agics",
+			"en-US": "Agics",
+			"ja-JP": "Agics"
+		},
+		"description": {
+			"zh-CN": "面向 TypeScript/Vue 与 Python 仓库的门禁完整性检查 CLI（agcs），以 G01–G11 门禁、棘轮基线与规格覆盖追踪防止假绿测试。",
+			"en-US": "An integrity gate CLI (agcs) for TypeScript/Vue and Python repositories, using G01–G11 gates, ratchet baselines, and spec coverage checks to prevent false-green tests.",
+			"ja-JP": "TypeScript/VueとPythonリポジトリ向けのゲート整合性チェックCLI（agcs）。G01–G11ゲート、ラチェットベースライン、仕様カバレッジ検証で偽の合格テストを防ぐ。"
+		},
+		"repo": "https://github.com/cyberyimein/agics",
+		"url": "https://github.com/cyberyimein/agics",
+		"tags": [
+			{
+				"zh-CN": "质量门禁",
+				"en-US": "Quality Gates",
+				"ja-JP": "品質ゲート"
+			},
+			{
+				"zh-CN": "棘轮基线",
+				"en-US": "Ratchet Baseline",
+				"ja-JP": "ラチェットベースライン"
+			},
+			{
+				"zh-CN": "Agent Skill",
+				"en-US": "Agent Skill",
+				"ja-JP": "Agent Skill"
+			}
+		],
+		"tech": [
+			"Python",
+			"Typer",
+			"Pydantic",
+			"Tree-sitter",
+			"pytest",
+			"Ruff"
+		],
+		"featured": false,
+		"status": "active"
+	},
+	{
 		"id": "pelago",
 		"content": {
 			"cn": "contents/projects/cn/pelago.md",
