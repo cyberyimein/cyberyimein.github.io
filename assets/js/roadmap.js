@@ -497,6 +497,8 @@
         const grid = createElement('div', 'roadmap-now-grid');
         getRoadmapItems()
             .filter(item => item.type === 'project' && !isDone(item) && !isAborted(item))
+            .slice()
+            .reverse()
             .forEach(item => grid.appendChild(createNowCard(item)));
         view.appendChild(grid);
         return view;
@@ -743,18 +745,39 @@
         }
     }
 
+    let pendingOpenItemId = null;
+
     async function load() {
         try {
             const res = await fetch(FILE);
             if (!res.ok) throw new Error(res.status);
             state.data = await res.json();
             render();
+            if (pendingOpenItemId) {
+                const target = findItem(pendingOpenItemId);
+                pendingOpenItemId = null;
+                if (target) openArchiveDoc(target);
+            }
         } catch (e) {
             console.error('[roadmap] load failed', e);
             state.data = null;
             render();
         }
     }
+
+    function openItemById(itemId) {
+        if (!itemId) return;
+        const target = findItem(itemId);
+        if (target) {
+            openArchiveDoc(target);
+        } else if (!state.data) {
+            pendingOpenItemId = itemId;
+        }
+    }
+
+    window.CyberArchive = Object.assign(window.CyberArchive || {}, {
+        openItemById
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
         state.lang = (typeof I18N !== 'undefined' && I18N.state && I18N.state.lang) || state.lang;

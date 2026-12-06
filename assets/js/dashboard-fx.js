@@ -2,30 +2,38 @@
 (function () {
     const BASE_LAT = 35.6895, BASE_LON = 139.6917; // Tokyo
     let raf = 0;
+    let timer = 0;
+    let active = false;
 
     function jitter(base, range) {
         return (base + (Math.random() - 0.5) * range).toFixed(4);
     }
 
     function tick(el) {
+        if (!active) return;
         const now = new Date();
         const ts = now.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
         const lat = jitter(BASE_LAT, 0.004);
         const lon = jitter(BASE_LON, 0.004);
         el.textContent = 'LAT: ' + lat + '  LON: ' + lon + '  ·  ' + ts;
-        raf = requestAnimationFrame(() => {
-            setTimeout(() => tick(el), 900 + Math.random() * 600);
-        });
+        timer = setTimeout(() => {
+            if (!active) return;
+            raf = requestAnimationFrame(() => tick(el));
+        }, 900 + Math.random() * 600);
     }
 
     function start() {
         const el = document.querySelector('.nasa-doc-telemetry');
         if (!el) return;
-        cancelAnimationFrame(raf);
+        stop();
+        active = true;
         tick(el);
     }
 
     function stop() {
+        active = false;
+        clearTimeout(timer);
+        timer = 0;
         cancelAnimationFrame(raf);
         raf = 0;
     }

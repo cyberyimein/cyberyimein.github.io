@@ -122,5 +122,21 @@
     "badges.group.languages": "開発言語",
     "badges.group.foundations": "モデル基礎",
     "badges.group.agent-engineering": "Agent エンジニアリング",
-    "badge.alignment": "方向性の検証"
+    "badge.alignment": "方向性の検証",
+    "page.nav.aria": "アーカイブページ切替",
+    "page.briefing.label": "ブリーフィング",
+    "page.briefing.hint": "挨拶 · 現在のフォーカス · 資格",
+    "page.archive.label": "アーカイブ",
+    "page.archive.hint": "プロジェクト · ロードマップ",
+    "section.focus": "現在のフォーカス",
+    "section.focusRef": "[REF-ID: FOCUS-LOG]",
+    "focus.linkedRecords": "関連する実践記録",
+    "focus.sheetRef.tag": "SHEET 02",
+    "focus.sheetRef.text": "全プロジェクトとロードマップは 02 ページへ ↗",
+    "sheet.peek.briefing": "ブリーフィング · BRIEFING",
+    "sheet.peek.archive": "アーカイブ · ARCHIVE",
+    "sheet.code.briefing": "SHEET 01 / 02 · BRIEFING",
+    "sheet.code.archive": "SHEET 02 / 02 · ARCHIVE",
+    "sheet.turn.toArchive": "第 02 ページへ：アーカイブ",
+    "sheet.turn.toBriefing": "第 01 ページへ戻る：ブリーフィング"
 }

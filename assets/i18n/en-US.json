@@ -122,5 +122,21 @@
     "badges.group.languages": "Languages",
     "badges.group.foundations": "Model Foundations",
     "badges.group.agent-engineering": "Agent Engineering",
-    "badge.alignment": "Approach Validation"
+    "badge.alignment": "Approach Validation",
+    "page.nav.aria": "Dossier pages",
+    "page.briefing.label": "BRIEFING",
+    "page.briefing.hint": "Welcome · Focus · Badges",
+    "page.archive.label": "ARCHIVE",
+    "page.archive.hint": "Projects · Roadmap",
+    "section.focus": "Current Focus",
+    "section.focusRef": "[REF-ID: FOCUS-LOG]",
+    "focus.linkedRecords": "LINKED RECORDS",
+    "focus.sheetRef.tag": "SHEET 02",
+    "focus.sheetRef.text": "See Sheet 02 for full projects & roadmap records ↗",
+    "sheet.peek.briefing": "BRIEFING",
+    "sheet.peek.archive": "ARCHIVE",
+    "sheet.code.briefing": "SHEET 01 / 02 · BRIEFING",
+    "sheet.code.archive": "SHEET 02 / 02 · ARCHIVE",
+    "sheet.turn.toArchive": "Turn to Sheet 02: Archive",
+    "sheet.turn.toBriefing": "Back to Sheet 01: Briefing"
 }

@@ -122,5 +122,21 @@
     "badges.group.languages": "开发语言",
     "badges.group.foundations": "模型基础",
     "badges.group.agent-engineering": "Agent 工程",
-    "badge.alignment": "路线验证"
+    "badge.alignment": "路线验证",
+    "page.nav.aria": "档案页面切换",
+    "page.briefing.label": "简报",
+    "page.briefing.hint": "欢迎 · 近期焦点 · 资格",
+    "page.archive.label": "档案库",
+    "page.archive.hint": "项目 · 路线图",
+    "section.focus": "近期焦点",
+    "section.focusRef": "[REF-ID: FOCUS-LOG]",
+    "focus.linkedRecords": "关联实践档案",
+    "focus.sheetRef.tag": "SHEET 02",
+    "focus.sheetRef.text": "详见第 02 页：全部项目与演化路线 ↗",
+    "sheet.peek.briefing": "简报 · BRIEFING",
+    "sheet.peek.archive": "档案库 · ARCHIVE",
+    "sheet.code.briefing": "SHEET 01 / 02 · 简报",
+    "sheet.code.archive": "SHEET 02 / 02 · 档案库",
+    "sheet.turn.toArchive": "翻至第 02 页：档案库",
+    "sheet.turn.toBriefing": "返回第 01 页：简报"
 }

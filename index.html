@@ -38,7 +38,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta name="theme-color" content="#EBEBEB" />
     <!-- 主题：NASA Industrial Punk -->
-    <link rel="stylesheet" href="./assets/css/nasa.css?v=20261122-badge-wrap" />
+    <link rel="stylesheet" href="./assets/css/nasa.css?v=20261207-perf" />
     <!-- 如需回退深色霓虹版本，改为： ./assets/css/style.css -->
 </head>
 
@@ -48,87 +48,119 @@
     <!-- 噪点滤镜叠加 -->
     <div class="noise-overlay"></div>
 
-    <div class="container">
-        <header>
-            <!-- CyberYimein Logo -->
-            <div class="nasa-worm">
-                <svg viewBox="0 0 380 60" xmlns="http://www.w3.org/2000/svg" aria-label="CyberYimein">
-                    <text x="0" y="48" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="900" font-size="42" letter-spacing="6" fill="#FF3C00" style="text-transform:uppercase">CYBERYIMEIN</text>
-                </svg>
-            </div>
-            <div class="logo" data-i18n="hero.tagline"></div>
-            <div class="lang-switch">
-                <button data-lang="zh-CN" class="active">ZH</button>
-                <button data-lang="en-US">EN</button>
-                <button data-lang="ja-JP">JP</button>
-            </div>
-            <div class="mission-info">
-                <span class="mission-id" data-i18n="header.mission"></span>
-                <span class="mission-status" data-i18n="header.status"></span>
-            </div>
-        </header>
+    <div class="dossier-desk" id="dossier-desk" data-active-page="briefing">
+        <div role="button" tabindex="0" class="sheet-underlay" id="sheet-underlay" aria-label="Turn dossier sheet">
+            <span class="sheet-peek-rail">
+                <span class="sheet-peek-num" id="sheet-peek-num">02</span>
+                <span class="sheet-peek-label" id="sheet-peek-label"></span>
+                <span class="sheet-peek-arrow" id="sheet-peek-arrow">▸</span>
+            </span>
+        </div>
 
-        <section id="home" class="hero">
-            <div class="hero-text">
-                <div class="tagline" data-i18n="hero.eyebrow"></div>
-                <h1 data-i18n="hero.title.html"></h1>
-                <p data-i18n="hero.subtitle.html"></p>
-            </div>
-            <div id="workbench-primary-nav-host" class="hero-workbench-nav"></div>
-        </section>
+        <div class="container dossier-sheet" id="dossier-sheet">
+            <header>
+                <!-- CyberYimein Logo -->
+                <div class="nasa-worm">
+                    <svg viewBox="0 0 380 60" xmlns="http://www.w3.org/2000/svg" aria-label="CyberYimein">
+                        <text x="0" y="48" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="900" font-size="42" letter-spacing="6" fill="#FF3C00" style="text-transform:uppercase">CYBERYIMEIN</text>
+                    </svg>
+                </div>
+                <div class="logo" data-i18n="hero.tagline"></div>
+                <div class="lang-switch">
+                    <button data-lang="zh-CN" class="active">ZH</button>
+                    <button data-lang="en-US">EN</button>
+                    <button data-lang="ja-JP">JP</button>
+                </div>
+                <div class="mission-info">
+                    <span class="mission-id" data-i18n="header.mission"></span>
+                    <span class="mission-status" data-i18n="header.status"></span>
+                </div>
+            </header>
 
-        <section id="roadmap" class="section">
-            <div class="section-header">
-                <h2 data-i18n="section.buildLog"></h2>
-                <span class="ref-id" data-i18n="section.buildLogRef"></span>
-                <div class="bar"></div>
-            </div>
-            <div class="projects-grid workbench-project-source" aria-hidden="true"></div>
-            <div class="archive-cabinet" id="archive-cabinet"></div>
-        </section>
+            <div id="page-briefing" class="dossier-page is-active" data-page="briefing">
+            <section id="home" class="hero">
+                <div class="hero-text">
+                    <div class="tagline" data-i18n="hero.eyebrow"></div>
+                    <h1 data-i18n="hero.title.html"></h1>
+                    <p data-i18n="hero.subtitle.html"></p>
+                </div>
+            </section>
 
-        <section id="badges" class="section">
-            <div class="section-header">
-                <h2 data-i18n="badges.title"></h2>
-                <span class="ref-id" data-i18n="section.badgesRef"></span>
-                <div class="bar"></div>
-            </div>
-            <div class="badges-grid"></div>
-        </section>
+            <section id="focus" class="section focus-section">
+                <div class="section-header">
+                    <h2 data-i18n="section.focus"></h2>
+                    <span class="ref-id" data-i18n="section.focusRef"></span>
+                    <div class="bar"></div>
+                </div>
+                <div id="focus-briefing" class="focus-briefing"></div>
+            </section>
 
-        <section id="contact" class="section" style="margin-top:40px;">
-            <div class="section-header">
-                <h2 data-i18n="contact.title"></h2>
-                <span class="ref-id" data-i18n="section.contactRef"></span>
-                <div class="bar"></div>
-            </div>
-            <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-dim);line-height:1.8;">
-                <strong style="font-weight:700;" data-i18n="contact.email.label"></strong>: <a href="mailto:cyberyimein@outlook.com"
-                    style="color:var(--text);text-decoration:none;font-weight:700;">cyberyimein[at]outlook.com</a>
-                <span style="margin:0 12px;color:var(--divider);">|</span>
-                <strong style="font-weight:700;" data-i18n="contact.github.label"></strong>: <a href="https://github.com/cyberyimein" target="_blank"
-                    style="color:var(--text);text-decoration:none;font-weight:700;">@cyberyimein</a>
-                <span style="margin:0 12px;color:var(--divider);">|</span>
-                <strong style="font-weight:700;" data-i18n="contact.more.label"></strong>: <span data-i18n="contact.placeholder"></span>
-            </p>
-        </section>
+            <section id="badges" class="section">
+                <div class="section-header">
+                    <h2 data-i18n="badges.title"></h2>
+                    <span class="ref-id" data-i18n="section.badgesRef"></span>
+                    <div class="bar"></div>
+                </div>
+                <div class="badges-grid"></div>
+            </section>
+
+            <section id="contact" class="section" style="margin-top:40px;">
+                <div class="section-header">
+                    <h2 data-i18n="contact.title"></h2>
+                    <span class="ref-id" data-i18n="section.contactRef"></span>
+                    <div class="bar"></div>
+                </div>
+                <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text-dim);line-height:1.8;">
+                    <strong style="font-weight:700;" data-i18n="contact.email.label"></strong>: <a href="mailto:cyberyimein@outlook.com"
+                        style="color:var(--text);text-decoration:none;font-weight:700;">cyberyimein[at]outlook.com</a>
+                    <span style="margin:0 12px;color:var(--divider);">|</span>
+                    <strong style="font-weight:700;" data-i18n="contact.github.label"></strong>: <a href="https://github.com/cyberyimein" target="_blank"
+                        style="color:var(--text);text-decoration:none;font-weight:700;">@cyberyimein</a>
+                    <span style="margin:0 12px;color:var(--divider);">|</span>
+                    <strong style="font-weight:700;" data-i18n="contact.more.label"></strong>: <span data-i18n="contact.placeholder"></span>
+                </p>
+            </section>
+        </div>
+
+        <div id="page-archive" class="dossier-page" data-page="archive" hidden>
+            <section id="roadmap" class="section archive-section">
+                <div class="section-header">
+                    <h2 data-i18n="section.buildLog"></h2>
+                    <span class="ref-id" data-i18n="section.buildLogRef"></span>
+                    <div class="bar"></div>
+                </div>
+                <div id="workbench-primary-nav-host" class="archive-workbench-nav"></div>
+                <div class="projects-grid workbench-project-source" aria-hidden="true"></div>
+                <div class="archive-cabinet" id="archive-cabinet"></div>
+            </section>
+        </div>
+
+        <div class="sheet-turn-bar" id="sheet-turn-bar">
+            <span class="sheet-page-code" id="sheet-page-code"></span>
+            <button type="button" class="sheet-turn-btn" id="sheet-turn-btn">
+                <span id="sheet-turn-text"></span>
+                <span class="sheet-turn-arrow" id="sheet-turn-arrow">→</span>
+            </button>
+        </div>
 
         <footer>
                 <p>&copy; <span id="year"></span> <span>Magnus Wong</span> · <span data-i18n="footer.powered"></span>. <span
                     data-i18n="footer.copyright"></span>.</p>
         </footer>
 
+        </div>
     </div>
     <button id="backToTop" data-i18n-aria-label="backToTop.label" aria-label="Back to top">▲</button>
-    <script src="./assets/js/i18n.js?v=20261007-continuous-learning"></script>
+    <script src="./assets/js/i18n.js?v=20261207-sheets"></script>
     <script src="./assets/js/md.js"></script>
     <script src="./assets/js/badges.js?v=20261007-model-design"></script>
     <script src="./assets/js/projects.js?v=20261207-agics"></script>
     <script src="./assets/js/evolution-stacks.js?v=20261006-pelago-evolution"></script>
-    <script src="./assets/js/roadmap.js?v=20261207-agics"></script>
-    <script src="./assets/js/dashboard-fx.js"></script>
-    <script src="./assets/js/canvas-bg.js"></script>
-    <script src="./assets/js/main.js?v=20260731-ui-i18n-2"></script>
+    <script src="./assets/js/roadmap.js?v=20261207-briefing"></script>
+    <script src="./assets/js/focus.js?v=20261207-sheets"></script>
+    <script src="./assets/js/dashboard-fx.js?v=20261207-perf"></script>
+    <script src="./assets/js/canvas-bg.js?v=20261207-perf"></script>
+    <script src="./assets/js/main.js?v=20261207-sheets"></script>
 </body>
 
 </html>

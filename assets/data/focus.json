@@ -1,0 +1,165 @@
+{
+    "items": [
+        {
+            "id": "FC-01",
+            "priority": "primary",
+            "statusLabel": {
+                "zh-CN": "PRIMARY FOCUS · 当前主攻",
+                "en-US": "PRIMARY FOCUS",
+                "ja-JP": "PRIMARY FOCUS · 現在の主軸"
+            },
+            "title": {
+                "zh-CN": "Spec 驱动下的 Vibe Coding 品质监控",
+                "en-US": "Code Quality Monitoring in Spec-Driven Vibe Coding",
+                "ja-JP": "Spec 駆動 Vibe Coding における品質監視"
+            },
+            "thesis": {
+                "zh-CN": "当 Vibe Coding 进入 Spec 驱动阶段后，代码产出越来越快，如何持续守住品质？我正在引入 TDD 开发流程，并围绕一个核心观点展开实践：用确定的系统与规则来审查代码，让 AI 负责「事实判断」，而非「价值判断」。",
+                "en-US": "Once vibe coding becomes spec-driven and code moves faster, how do we reliably monitor quality? I am bringing TDD into the loop around one clear premise: review code with deterministic systems and rules, letting AI handle factual checks rather than value judgments.",
+                "ja-JP": "Vibe Coding が Spec 駆動へ移行し実装速度が上がるなかで、コード品質をどう継続的に守るか。TDD を取り入れつつ、決定論的なシステムとルールでコードを検査し、AI には「価値判断」ではなく「事実判断」を担わせる実践を進めています。"
+            },
+            "pillars": [
+                "SPEC-DRIVEN",
+                "TDD",
+                "FACTUAL CHECKS > VALUE JUDGMENTS"
+            ],
+            "records": [
+                {
+                    "itemId": "RM-P09",
+                    "role": "primary",
+                    "title": {
+                        "zh-CN": "AGICS",
+                        "en-US": "AGICS",
+                        "ja-JP": "AGICS"
+                    },
+                    "version": "v0.1.0",
+                    "tag": {
+                        "zh-CN": "主力实践",
+                        "en-US": "ACTIVE BUILD",
+                        "ja-JP": "主力実践"
+                    },
+                    "note": {
+                        "zh-CN": "G01–G11 门禁、棘轮基线与规格覆盖检查，用规则防假绿测试。",
+                        "en-US": "G01–G11 gates, ratchet baselines, and spec coverage checks against false-green tests.",
+                        "ja-JP": "G01–G11 ゲート、ラチェットベースライン、仕様カバレッジ検証で偽の合格を防ぐ。"
+                    }
+                },
+                {
+                    "itemId": "RM-P08",
+                    "role": "related",
+                    "title": {
+                        "zh-CN": "Pelago",
+                        "en-US": "Pelago",
+                        "ja-JP": "Pelago"
+                    },
+                    "version": "v0.1.0",
+                    "tag": {
+                        "zh-CN": "前期探索 · 整理中",
+                        "en-US": "EARLIER · REFINING",
+                        "ja-JP": "前期探索 · 整理中"
+                    },
+                    "note": {
+                        "zh-CN": "围绕需求、设计与测试证据审阅的早期工作台，新想法仍在整理。",
+                        "en-US": "Earlier workbench linking requirements, design, and test evidence; next ideas are being refined.",
+                        "ja-JP": "要件・設計・テスト証拠のレビューを試した初期ワークベンチ。次の構想を整理中。"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "FC-02",
+            "priority": "exploring",
+            "statusLabel": {
+                "zh-CN": "EXPLORING · 持续探索",
+                "en-US": "EXPLORING",
+                "ja-JP": "EXPLORING · 継続探索"
+            },
+            "title": {
+                "zh-CN": "多 Agent 编排交互与物理 AI",
+                "en-US": "Multi-Agent Orchestration, Interaction & Physical AI",
+                "ja-JP": "マルチ Agent 協調・対話と物理 AI"
+            },
+            "thesis": {
+                "zh-CN": "关注多个 Agent 之间如何编排协作与自然交互，同时探索 Agent 走出屏幕、与物理世界建立感知与动作连接的形态（Physical AI）。",
+                "en-US": "Exploring how multiple agents orchestrate, collaborate, and interact, alongside ways for agents to step beyond the screen and connect with the physical world through sensing and action (Physical AI).",
+                "ja-JP": "複数の Agent 同士がどう編排・協調して対話するか、そして Agent が画面の外へ出て物理世界と知覚・動作でつながる形（Physical AI）を探究しています。"
+            },
+            "pillars": [
+                "MULTI-AGENT",
+                "ORCHESTRATION & INTERACTION",
+                "PHYSICAL AI"
+            ],
+            "statusNote": {
+                "zh-CN": "本地原型实验中 · 暂未发布至 GitHub",
+                "en-US": "Local prototyping in progress · Not yet published on GitHub",
+                "ja-JP": "ローカルで試作検証中 · GitHub 未公開"
+            }
+        },
+        {
+            "id": "FC-03",
+            "priority": "ongoing",
+            "statusLabel": {
+                "zh-CN": "ONGOING · 持续演进",
+                "en-US": "ONGOING",
+                "ja-JP": "ONGOING · 継続開発"
+            },
+            "title": {
+                "zh-CN": "持续的自制 Agent Harness 开发",
+                "en-US": "Continuous In-House Agent Harness Development",
+                "ja-JP": "自作 Agent Harness の継続開発"
+            },
+            "thesis": {
+                "zh-CN": "持续跟进业内 Agent 运行时、工具调用与协议动态，维护并迭代自己的本地 Harness 基础设施，把新能力沉淀为可复用底座，辅助其他项目的快速验证与开发。",
+                "en-US": "Continuously tracking industry shifts in agent runtimes, tool use, and protocols while iterating on my own Harness infrastructure—turning new patterns into reusable foundations that accelerate other projects.",
+                "ja-JP": "Agent ランタイムやツール連携・プロトコルの業界動向を追いながら、自作の Harness 基盤を継続的に改善し、他プロジェクトの開発や検証を支える再利用可能な土台として育てています。"
+            },
+            "pillars": [
+                "AGENT HARNESS",
+                "INDUSTRY TRACKING",
+                "DEV INFRASTRUCTURE"
+            ],
+            "records": [
+                {
+                    "itemId": "RM-P04",
+                    "role": "related",
+                    "title": {
+                        "zh-CN": "ANOMALOHARIS",
+                        "en-US": "ANOMALOHARIS",
+                        "ja-JP": "ANOMALOHARIS"
+                    },
+                    "version": "v0.1",
+                    "tag": {
+                        "zh-CN": "本地算力底座",
+                        "en-US": "LOCAL CORE",
+                        "ja-JP": "ローカル基盤"
+                    },
+                    "note": {
+                        "zh-CN": "集中管理 Preset Model、工具调用与插件的本地运行时。",
+                        "en-US": "Local runtime centralizing Preset Models, tool calls, and plugins.",
+                        "ja-JP": "Preset Model・ツール呼び出し・プラグインを束ねるローカル基盤。"
+                    }
+                },
+                {
+                    "itemId": "RM-P07",
+                    "role": "related",
+                    "title": {
+                        "zh-CN": "MEGANEURA",
+                        "en-US": "MEGANEURA",
+                        "ja-JP": "MEGANEURA"
+                    },
+                    "version": "v0.1.0",
+                    "tag": {
+                        "zh-CN": "受控执行",
+                        "en-US": "GOVERNED",
+                        "ja-JP": "統制実行"
+                    },
+                    "note": {
+                        "zh-CN": "基于 Harness 经验演化的 REST / MCP 受控业务委托运行时。",
+                        "en-US": "Governed REST / MCP delegation runtime evolved from Harness work.",
+                        "ja-JP": "Harness の知見から発展させた REST / MCP 統制実行ランタイム。"
+                    }
+                }
+            ]
+        }
+    ]
+}

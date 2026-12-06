@@ -40,7 +40,9 @@
     --card-blur: 4px;
     --noise-opacity: .026;
     --trans: 120ms cubic-bezier(.4, .2, .2, 1);
-    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --font-sans: 'Inter', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans', 'Noto Sans SC', system-ui, sans-serif;
+    font-family: var(--font-mono);
     color-scheme: light;
 }
 
@@ -58,7 +60,7 @@ html, body {
     color: var(--text);
     font-weight: 500;
     letter-spacing: .4px;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
@@ -123,9 +125,7 @@ body::after {
     width: min(1160px, 92%);
     margin: 32px auto 60px;
     padding: 36px 44px 50px;
-    background: rgba(240, 240, 240, .78);
-    backdrop-filter: blur(var(--panel-blur));
-    -webkit-backdrop-filter: blur(var(--panel-blur));
+    background: rgba(242, 242, 238, .94);
     border: 1px solid rgba(184, 184, 184, .5);
     border-radius: 0;
     box-sizing: border-box;
@@ -1965,8 +1965,8 @@ header {
     width: max-content;
     transform: translateX(-50%);
     color: var(--text-faint);
-    font-size: 7px;
-    letter-spacing: .5px;
+    font-size: 6.5px;
+    letter-spacing: .25px;
 }
 
 .roadmap-relation-label {
@@ -3814,4 +3814,776 @@ nav a.active {
     color: var(--orange);
     border-color: var(--orange);
     background: var(--panel);
+}
+
+/* ====== Body Prose Typography Refinement ====== */
+.hero p,
+.focus-thesis,
+.focus-record-note,
+.roadmap-view-copy p,
+.roadmap-branch-header p,
+.roadmap-branch-node p,
+.roadmap-now-desc,
+.roadmap-now-focus p,
+.roadmap-wander-card p,
+.file-desc,
+.nasa-doc-body p,
+.nasa-doc-body li {
+    font-family: var(--font-sans);
+    letter-spacing: 0.15px;
+}
+
+.hero p {
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 62ch;
+}
+
+.hero {
+    display: block;
+    padding: 26px 0 8px;
+}
+
+/* ====== Two-Sheet Physical Dossier Stack ====== */
+.dossier-desk {
+    position: relative;
+    z-index: 10;
+    width: min(1248px, 96%);
+    margin: 32px auto 72px;
+    padding-inline: 44px;
+    box-sizing: border-box;
+}
+
+.dossier-desk .container.dossier-sheet {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    margin: 0;
+    background: rgba(244, 244, 240, .94);
+    border: 1px solid rgba(154, 154, 154, .75);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .05), 0 12px 28px -18px rgba(0, 0, 0, .18);
+}
+
+.sheet-underlay {
+    position: absolute;
+    z-index: 4;
+    top: 14px;
+    bottom: -12px;
+    left: 56px;
+    right: 0;
+    padding: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    background: rgba(229, 229, 224, .94);
+    border: 1px solid rgba(145, 145, 145, .82);
+    box-shadow: 4px 6px 0 rgba(0, 0, 0, .06);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 220ms cubic-bezier(.22, .61, .36, 1),
+                background 180ms ease,
+                border-color 180ms ease,
+                box-shadow 220ms ease;
+}
+
+.sheet-underlay::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 44px;
+    height: 4px;
+    background: var(--orange);
+    pointer-events: none;
+}
+
+.sheet-underlay:hover {
+    transform: translateX(10px);
+    background: rgba(248, 248, 244, .98);
+    border-color: var(--orange);
+    box-shadow: 8px 8px 0 rgba(255, 60, 0, .1);
+}
+
+.sheet-underlay:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+/* When Sheet 02 is active, Sheet 01 peeks out on the LEFT */
+.dossier-desk[data-active-page="archive"] .sheet-underlay {
+    left: 0;
+    right: 56px;
+    justify-content: flex-start;
+    box-shadow: -4px 6px 0 rgba(0, 0, 0, .06);
+}
+
+.dossier-desk[data-active-page="archive"] .sheet-underlay::before {
+    right: auto;
+    left: -1px;
+}
+
+.dossier-desk[data-active-page="archive"] .sheet-underlay:hover {
+    transform: translateX(-10px);
+    box-shadow: -8px 8px 0 rgba(255, 60, 0, .1);
+}
+
+.sheet-peek-rail {
+    position: sticky;
+    top: 110px;
+    width: 44px;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    user-select: none;
+}
+
+.sheet-peek-num {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--orange);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--divider-bold);
+}
+
+.sheet-peek-label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.sheet-peek-arrow {
+    font-size: 12px;
+    color: var(--orange);
+    transition: transform 180ms ease;
+}
+
+.sheet-underlay:hover .sheet-peek-label {
+    color: var(--text);
+}
+
+.sheet-underlay:hover .sheet-peek-arrow {
+    transform: translateX(2px);
+}
+
+.dossier-desk[data-active-page="archive"] .sheet-underlay:hover .sheet-peek-arrow {
+    transform: translateX(-2px);
+}
+
+@keyframes sheetTurnNext {
+    from {
+        opacity: 0.72;
+        transform: translateX(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes sheetTurnPrev {
+    from {
+        opacity: 0.72;
+        transform: translateX(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.dossier-sheet.is-turning-next {
+    animation: sheetTurnNext 240ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.dossier-sheet.is-turning-prev {
+    animation: sheetTurnPrev 240ms cubic-bezier(.22, .61, .36, 1);
+}
+
+.dossier-page[hidden] {
+    display: none !important;
+}
+
+/* Printed Sheet Footer / Page Turn */
+.sheet-turn-bar {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--divider-bold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.sheet-turn-bar.is-back {
+    flex-direction: row-reverse;
+}
+
+.sheet-page-code {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+}
+
+.sheet-turn-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border: 1px solid var(--divider-bold);
+    background: var(--panel);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: border-color var(--trans), background var(--trans), color var(--trans), transform var(--trans);
+}
+
+.sheet-turn-bar.is-back .sheet-turn-btn {
+    flex-direction: row-reverse;
+}
+
+.sheet-turn-arrow {
+    color: var(--orange);
+    font-weight: 700;
+    transition: transform var(--trans);
+}
+
+.sheet-turn-btn:hover {
+    border-color: var(--orange);
+    background: #fff;
+    color: var(--text);
+}
+
+.sheet-turn-btn:hover .sheet-turn-arrow {
+    transform: translateX(3px);
+}
+
+.sheet-turn-bar.is-back .sheet-turn-btn:hover .sheet-turn-arrow {
+    transform: translateX(-3px);
+}
+
+.sheet-turn-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* ====== Page 1: Current Focus Briefing ====== */
+.focus-section {
+    margin-top: 40px;
+}
+
+.focus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.focus-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 24px 20px;
+    background: rgba(255, 255, 255, .58);
+    border: 1px solid var(--divider);
+    box-sizing: border-box;
+}
+
+.focus-card--primary {
+    grid-column: 1 / -1;
+    border-left: 4px solid var(--orange);
+    background: rgba(255, 255, 255, .74);
+}
+
+.focus-card--ongoing {
+    border-left: 4px solid var(--text);
+    background: rgba(255, 255, 255, .62);
+}
+
+.focus-card--exploring {
+    border-left: 4px solid var(--blue);
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0,
+            transparent 14px,
+            rgba(0, 50, 160, .02) 14px,
+            rgba(0, 50, 160, .02) 28px
+        ),
+        rgba(255, 255, 255, .5);
+}
+
+.focus-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.focus-card-id {
+    color: var(--text-faint);
+    font-weight: 700;
+}
+
+.focus-card-status {
+    padding: 3px 8px;
+    font-weight: 600;
+    border: 1px solid var(--divider);
+}
+
+.focus-card--primary .focus-card-status {
+    color: var(--orange);
+    border-color: rgba(255, 60, 0, .35);
+    background: rgba(255, 60, 0, .05);
+}
+
+.focus-card--exploring .focus-card-status {
+    color: var(--blue);
+    border-color: rgba(0, 50, 160, .3);
+    background: rgba(0, 50, 160, .04);
+}
+
+.focus-card--ongoing .focus-card-status {
+    color: var(--text);
+    border-color: var(--divider-bold);
+    background: var(--panel);
+}
+
+.focus-card-title {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: none;
+    line-height: 1.35;
+    color: var(--text);
+}
+
+.focus-thesis {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.78;
+    color: var(--text-dim);
+}
+
+.focus-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.focus-pillar {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid var(--divider);
+    color: var(--text-faint);
+    background: var(--panel);
+}
+
+.focus-records {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--divider);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.focus-records-label {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+}
+
+.focus-records-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.focus-record-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 13px;
+    border: 1px solid var(--divider);
+    background: var(--panel);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--trans), background var(--trans), transform var(--trans);
+}
+
+.focus-record-item:hover {
+    border-color: var(--orange);
+    background: #fff;
+    transform: translateY(-1px);
+}
+
+.focus-record-item:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.focus-record--primary {
+    border-color: rgba(255, 60, 0, .4);
+    background: rgba(255, 255, 255, .88);
+}
+
+.focus-record-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.focus-record-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.focus-record-name {
+    font-family: 'Helvetica Neue', 'Inter', 'Arial', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--text);
+}
+
+.focus-record-version {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--text-faint);
+}
+
+.focus-record-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    padding: 2px 6px;
+    color: var(--text-faint);
+    border: 1px solid var(--divider);
+}
+
+.focus-record--primary .focus-record-tag {
+    color: var(--orange);
+    border-color: rgba(255, 60, 0, .35);
+}
+
+.focus-record-note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.58;
+    color: var(--text-dim);
+}
+
+.focus-record-open {
+    margin-top: auto;
+    padding-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--orange);
+}
+
+.focus-status-note {
+    margin-top: auto;
+    padding: 10px 12px;
+    border: 1px dashed var(--divider-bold);
+    background: rgba(0, 50, 160, .03);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+}
+
+.focus-status-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    background: var(--blue);
+}
+
+.focus-sheet-ref {
+    margin-top: 14px;
+    padding: 10px 14px;
+    width: 100%;
+    border: 1px dashed var(--divider-bold);
+    background: transparent;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    transition: border-color var(--trans), background var(--trans), color var(--trans);
+}
+
+.focus-sheet-ref-tag {
+    flex-shrink: 0;
+    padding: 2px 7px;
+    background: rgba(255, 60, 0, .08);
+    border: 1px solid rgba(255, 60, 0, .35);
+    color: var(--orange);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.focus-sheet-ref-text {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--text-dim);
+}
+
+.focus-sheet-ref:hover {
+    border-color: var(--orange);
+    background: rgba(255, 255, 255, .55);
+}
+
+.focus-sheet-ref:hover .focus-sheet-ref-text {
+    color: var(--text);
+}
+
+.focus-sheet-ref:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* ====== Page 2: Archive Workbench ====== */
+.archive-section {
+    margin-top: 28px;
+}
+
+.archive-workbench-nav {
+    margin-bottom: 14px;
+}
+
+.archive-workbench-nav .workbench-primary-nav {
+    width: min(420px, 100%);
+    margin: 0;
+}
+
+.archive-workbench-nav .workbench-primary-button small {
+    display: inline;
+    color: var(--text-faint);
+}
+
+/* ====== Dark Theme Support for Two-Sheet Stack & Focus ====== */
+[data-theme="dark"] .dossier-desk .container.dossier-sheet {
+    background: rgba(48, 48, 48, .95);
+    border-color: rgba(110, 110, 110, .65);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .25), 0 12px 28px -18px rgba(0, 0, 0, .6);
+}
+
+[data-theme="dark"] .sheet-underlay {
+    background: rgba(34, 34, 34, .95);
+    border-color: rgba(95, 95, 95, .75);
+    box-shadow: 4px 6px 0 rgba(0, 0, 0, .28);
+}
+
+[data-theme="dark"] .sheet-underlay:hover {
+    background: rgba(54, 54, 54, .98);
+    border-color: var(--orange);
+    box-shadow: 8px 8px 0 rgba(255, 87, 34, .18);
+}
+
+[data-theme="dark"] .dossier-desk[data-active-page="archive"] .sheet-underlay {
+    box-shadow: -4px 6px 0 rgba(0, 0, 0, .28);
+}
+
+[data-theme="dark"] .dossier-desk[data-active-page="archive"] .sheet-underlay:hover {
+    box-shadow: -8px 8px 0 rgba(255, 87, 34, .18);
+}
+
+[data-theme="dark"] .sheet-turn-btn {
+    background: var(--panel-alt);
+    border-color: var(--divider-bold);
+    color: var(--text);
+}
+
+[data-theme="dark"] .sheet-turn-btn:hover {
+    background: var(--panel);
+    border-color: var(--orange);
+}
+
+[data-theme="dark"] .focus-card {
+    background: rgba(46, 46, 46, .72);
+    border-color: var(--divider);
+}
+
+[data-theme="dark"] .focus-card--primary {
+    background: rgba(54, 54, 54, .82);
+}
+
+[data-theme="dark"] .focus-card--ongoing {
+    border-left-color: var(--text-dim);
+    background: rgba(50, 50, 50, .76);
+}
+
+[data-theme="dark"] .focus-card--exploring {
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0,
+            transparent 14px,
+            rgba(91, 141, 239, .05) 14px,
+            rgba(91, 141, 239, .05) 28px
+        ),
+        rgba(44, 44, 44, .72);
+}
+
+[data-theme="dark"] .focus-record-item {
+    background: var(--panel-alt);
+    border-color: var(--divider);
+}
+
+[data-theme="dark"] .focus-record--primary {
+    background: rgba(62, 62, 62, .9);
+    border-color: rgba(255, 87, 34, .45);
+}
+
+[data-theme="dark"] .focus-record-item:hover {
+    background: var(--panel);
+    border-color: var(--orange);
+}
+
+[data-theme="dark"] .focus-status-note {
+    background: rgba(91, 141, 239, .08);
+    border-color: var(--divider-bold);
+}
+
+[data-theme="dark"] .focus-sheet-ref:hover {
+    background: rgba(62, 62, 62, .65);
+    border-color: var(--orange);
+}
+
+/* ====== Responsive: Two-Sheet Stack & Focus ====== */
+@media (max-width: 900px) {
+    .dossier-desk {
+        display: flex;
+        flex-direction: column;
+        width: min(1160px, 94%);
+        margin: 18px auto 48px;
+        padding-inline: 0;
+    }
+
+    .dossier-desk .container.dossier-sheet {
+        order: 1;
+    }
+
+    /* On narrow screens, Sheet 02/01 peeks out as a physical stacked paper lip below Sheet 01 */
+    .sheet-underlay,
+    .dossier-desk[data-active-page="archive"] .sheet-underlay {
+        position: relative;
+        order: 2;
+        top: 0;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        width: calc(100% - 18px);
+        margin: -1px auto 0;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 5px 0 rgba(0, 0, 0, .06);
+    }
+
+    .sheet-underlay::before,
+    .dossier-desk[data-active-page="archive"] .sheet-underlay::before {
+        top: auto;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        width: auto;
+        height: 3px;
+    }
+
+    .sheet-underlay:hover,
+    .dossier-desk[data-active-page="archive"] .sheet-underlay:hover {
+        transform: translateY(3px);
+    }
+
+    .sheet-peek-rail {
+        position: static;
+        width: 100%;
+        padding: 11px 16px;
+        flex-direction: row;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .sheet-peek-num {
+        padding-bottom: 0;
+        padding-right: 10px;
+        border-bottom: 0;
+        border-right: 1px solid var(--divider-bold);
+    }
+
+    .sheet-peek-label {
+        writing-mode: horizontal-tb;
+        letter-spacing: 1.5px;
+    }
+}
+
+@media (max-width: 860px) {
+    .focus-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .focus-card {
+        padding: 18px 16px;
+    }
+
+    .focus-records-list {
+        grid-template-columns: 1fr;
+    }
+
+    .sheet-turn-bar,
+    .sheet-turn-bar.is-back {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sheet-turn-btn {
+        justify-content: center;
+    }
 }
