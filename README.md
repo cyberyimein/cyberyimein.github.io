@@ -14,7 +14,7 @@ This repository contains the source for my personal homepage. It presents a publ
 | Project | Summary | Tags | Links |
 | --- | --- | --- | --- |
 | Agics | An integrity gate CLI (`agcs`) for TypeScript/Vue and Python repositories, using G01–G11 gates, ratchet baselines, and spec coverage checks to prevent false-green tests. | Quality Gates / Ratchet Baseline / Agent Skill | [Repo](https://github.com/cyberyimein/agics) |
-| Pelago | A design and verification tool continuing TeaForge's PCL approach, keeping requirements, design, test preparation, and execution evidence in the host Git project. | Side B / Design & Verification / PCL | — |
+| Pelago | A Code-First live architecture cockpit and dynamic test obligation engine with TS/Vue + Python static analysis, Three.js 2D/3D visualization, Agics evidence reconciliation, and PCL export. | Live Architecture / Test Obligations / PCL & AGCS | [Repo](https://github.com/cyberyimein/Pelago) |
 | Meganeura | A functional v0.1.0 Agent Runtime demo with REST/MCP capability delegation, an internal know-how vault, and a native macOS gateway for browser and Blender execution. | Agent Runtime / MCP / FastAPI / SwiftUI | [Repo](https://github.com/cyberyimein/Meganeura) |
 | Kabumemo | An AI-agent-built personal trading journal with trades, positions, funding groups, tax settlement, yield analytics, and mirrored JSON/SQLite storage, deployed through Apple Container. | Vibe Coding / Vue 3 / FastAPI / SQLite | [Repo](https://github.com/cyberyimein/kabumemo) |
 | TeaForge | **Completed at v0.2.0.** An agent-native CLI that converts pytest, Jest, Angular, and Playwright evidence into auditable PCL, C0/C1 coverage reports, Mermaid diagrams, and PDF. | Testing / PCL / Coverage / Agent Skill | [Repo](https://github.com/cyberyimein/TeaForge) |
@@ -28,7 +28,7 @@ This repository contains the source for my personal homepage. It presents a publ
 ### Current Focus
 
 - AGICS (v0.1.0): Public MIT release of the `agcs` quality and test gate CLI (G01–G11, ratchet baselines, spec checks, bundled skill). Next work covers real-repo calibration and Phase 2 dependency-graph gates (G12–G18).
-- PELAGO (v0.1.0, in development): Continues TeaForge's design and testing ideas while refining design/PCL/evidence review. Wander groups TeaForge → Pelago in an expandable stack, separate from the AnomaloHaris evolution branch.
+- PELAGO (v2.0.0-alpha.0): Public Code-First reshape (Phases 1–4 complete, 146 tests + self-hosted `agcs` pass; v1 archived on `archive/v1`). Supports TS/Vue + Python mixed repos, compact `.json.gz` snapshots, Three.js 2D/3D subsystem islands, dynamic test obligations with Agics bridge, and offline PCL HTML/Markdown export. Wander groups TeaForge → Pelago in an expandable stack, separate from the AnomaloHaris evolution branch.
 - MEGANEURA (v0.1.0): Public functional demo; backend, Web, and Gateway CI checks pass. Next work covers Blender recovery, native packaging, and production identity.
 - KABUMEMO (70%): An AI-agent-built trading journal now covering trades, positions, funds, tax, yield analytics, dual storage, and Apple Container deployment.
 - ANOMALOHARIS (80%): A Node.js/TypeScript agent runtime that centralizes Preset Models, tool calls, WebSocket events, and optional plugins as a local AI compute center.

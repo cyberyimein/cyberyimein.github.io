@@ -1,5 +1,5 @@
 (function () {
-    const FILE = './assets/data/roadmap.json?v=20261207-agics';
+    const FILE = './assets/data/roadmap.json?v=20261208-pelago-v2';
     const state = {
         data: null,
         lang: 'zh-CN',

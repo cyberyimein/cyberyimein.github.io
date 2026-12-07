@@ -59,34 +59,36 @@
 			"ja-JP": "Pelago"
 		},
 		"description": {
-			"zh-CN": "延续 TeaForge 的 PCL 思路，将需求、设计、测试准备与执行证据纳入宿主 Git 项目的设计与验证工具。",
-			"en-US": "A design and verification tool continuing TeaForge's PCL approach, keeping requirements, design, test preparation, and execution evidence in the host Git project.",
-			"ja-JP": "TeaForgeのPCLの考え方を引き継ぎ、要件、設計、テスト準備、実行エビデンスをホストGitプロジェクトに保存する設計・検証ツール。"
+			"zh-CN": "面向 AI 编程的 Code-First 活架构驾驶舱与动态测试义务引擎，支持 TS/Vue 与 Python 混合静态分析、Three.js 2D/3D 可视化、Agics 证据核销与 PCL 报告导出。",
+			"en-US": "A Code-First live architecture cockpit and dynamic test obligation engine with TS/Vue + Python static analysis, Three.js 2D/3D visualization, Agics evidence reconciliation, and PCL report export.",
+			"ja-JP": "AI 開発向けの Code-First ライブアーキテクチャ可視化＆動的テスト義務エンジン。TS/Vue・Python 混在解析、Three.js 2D/3D 表示、Agics 連携、PCL 出力に対応する。"
 		},
+		"repo": "https://github.com/cyberyimein/Pelago",
+		"url": "https://github.com/cyberyimein/Pelago",
 		"tags": [
 			{
-				"zh-CN": "设计与验证",
-				"en-US": "Design & Verification",
-				"ja-JP": "設計・検証"
+				"zh-CN": "活架构可视化",
+				"en-US": "Live Architecture",
+				"ja-JP": "ライブアーキテクチャ"
 			},
 			{
-				"zh-CN": "PCL",
-				"en-US": "PCL",
-				"ja-JP": "PCL"
+				"zh-CN": "动态测试义务",
+				"en-US": "Test Obligations",
+				"ja-JP": "動的テスト義務"
 			},
 			{
-				"zh-CN": "Agent Skill",
-				"en-US": "Agent Skill",
-				"ja-JP": "Agent Skill"
+				"zh-CN": "PCL / AGCS",
+				"en-US": "PCL / AGCS",
+				"ja-JP": "PCL / AGCS"
 			}
 		],
 		"tech": [
 			"Node.js",
 			"TypeScript",
 			"Vue 3",
-			"Mermaid",
-			"Git",
-			"HTML + JSON"
+			"Three.js",
+			"Python AST",
+			"Vitest"
 		],
 		"featured": false,
 		"status": "active"

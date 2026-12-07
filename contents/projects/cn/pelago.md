@@ -1,45 +1,40 @@
-# Pelago：从测试证据演进到设计与验证
+# Pelago：面向 AI 编程的活架构驾驶舱与动态测试义务引擎
 
-Pelago 是安装在现有 Git 项目内的设计与验证工具，用于保存需求、设计、PCL 和执行证据。当前 v0.1.0 已实现本地 CLI、审阅工作台和宿主 Agent 工作流，界面与审阅细节仍在开发中。
+Pelago v2 是一个面向 AI 编程时代的代码活架构透视仪、动态测试义务引擎与报告导出工具，现已在 [GitHub](https://github.com/cyberyimein/Pelago) 公开（`v2.0.0-alpha.0`）。旧版面向“先写 Spec 再实现”的瀑布式档案工具（v1）已归档至 `archive/v1` 分支；v2 已完成 Phase 1–4 全部核心能力，通过 146 条自动化测试与自身 `agcs check --tier all` 0 违例自检。
 
 ## 背景与目标
 
-TeaForge 将自动化测试转换为 PCL、覆盖率报告和可审计证据。Pelago 延续了这套工程表达，并将关注点前移到实现之前：先明确需求和设计预期，再编写测试，最后用执行结果检查约定是否成立。
+TeaForge 将自动化测试整理为可审计的 PCL 与覆盖率证据；Pelago v1 曾尝试把这套表达前移为“先写重文档、再写代码”的 Issue 档案流。但在高频 AI 协作中，人工先维护静态规格往往跟不上代码演进速度，真正紧迫的问题变成了两个：**AI 刚刚到底改了哪些架构和链路？哪些关键分支与副作用还缺少真实测试证据？**
 
-这一演进要解决的问题是设计与验证之间的对应关系。测试通过需要能追溯到具体要求，修改后的证据需要能区分设计版本，子任务完成也需要与整体交付分开判断。
-
-Pelago 伴随其他项目的开发而诞生。我把它看作开发过程的 Side B：把共同开发中形成的设计与检查方法整理成独立工具。它延续 TeaForge 的想法，但不属于 AnomaloHaris 的演进分支。
+Pelago v2 由此转向 **Code-First（代码即事实）**：不再要求先手写重型 Spec，而是通过显式静态分析直接从真实代码生成可钻取的活架构快照，对比结构级 Diff，锚定 AI 语义说明是否过期，并自动派生与核销测试义务。它仍作为个人开发流程的 Side B 独立演进，不属于 AnomaloHaris 的 Runtime 分支。
 
 ## 设计与实现
 
-Pelago 将运行时、CLI、工作台和 Skill 安装到宿主项目的 `.pelago/` 目录。宿主 Agent 通过 CLI 创建和修订档案，工作台用于审阅设计、PCL 与证据，以及维护项目的图表要求和测试规则。
+Pelago v2 以语言无关的 `GraphSnapshot` IR 为核心，由显式 CLI（`pelago sync`）或本地 HTTP API（`POST /api/sync`）驱动更新，并将快照压缩为紧凑 `.json.gz` 原子存入目标仓库 `.pelago/snapshots/`：
 
-一个 Issue 对应一份内嵌 JSON 的 HTML 档案。设计对象使用稳定 ID，引用记录设计版本；修改保留历史，写入检查版本冲突。结构化数据与可阅读文档随宿主 Git 保存和同步。
-
-工作流按设计确认、测试准备、实现、验证和审查推进。设计预期与运行证据分别保存，设计或测试变化会影响后续证据的有效性。父 Issue 保留整体场景的验证责任，子 Issue 的完成状态不产生父级验证结果。
+- **双语混合静态分析**：Node.js / TypeScript / Vue SFC 使用 TypeScript Compiler API（支持双 `<script>` 精确行号映射与组件入口）；Python 使用零第三方依赖的内置 `ast` 分析器（支持 FastAPI/Flask/CLI 入口、`if/match/except/raise` 分支、IO、多根导入解析与单文件语法错误降级）。单次同步可自动融合前后端混合全栈仓库，并按 `.gitignore`、嵌套 `**/tests/**` 与常见产物目录去噪。
+- **语义锚定与动态测试义务**：模块与函数自动提取 JSDoc / docstring 首句、私有性及角色标签（`http-entry` / `ui-component` / `db-io` / `http-io` / `file-io` / `state-store` 等），人工或外部 Agent 补写的摘要通过 `astFingerprint` 锚定代码，代码变更未同步摘要即标 `stale`。测试义务从入口、分支、IO 与变更影响面自动派生，可叠加真实覆盖率、测试报告与 Agics（`agcs`）门禁 JSON 核销。
+- **Three.js 2D / 3D 活架构画布**：Vue 3 + Three.js 前端以自研子系统岛屿 + 架构分层泳道布局替代通用图布局库，支持 `2D 平面 ↔ 3D 立体分层` 双相机平滑切换、锁框语义缩放 HUD（`minimal / compact / full`）、`Domain / Diff / Health` 配色透镜、模块展开 `220×72` 人话卡片网格、调用链通电高亮、横向时序泳道与历史快照 `Prev / Next` 回放。
 
 ## 当前能力
 
-- 保存 Feature 与 Bugfix 的原始需求、设计对象、文件计划和 Mermaid 图表；Bugfix 记录复现、原因调查及 As-Is／To-Be。
-- 使用 PCL（Program Check List）描述输入、操作、预期输出和检查项，并关联需求与设计。用例区分 N 正常、E 异常、I 边界，判定矩阵每页最多 25 列。
-- 通过本地 CLI 记录设计确认、测试准备、执行结果和宿主 Agent 审查；档案修订支持版本冲突检查和历史保存。
-- 按带版本的引用合并展示 Bug 关联的原有用例与新增用例，标出新增行和判定列，并保留来源与执行状态。
-- 提供中文、日文和英文的界面、PCL 标签与导出标题，支持自包含 HTML 和可选 PDF 导出。作者原文与执行日志不自动翻译。
+- **全栈混合仓库扫描与紧凑存储**：`pelago init | sync | serve | export | annotations todo`，支持 `language: auto | node | python | mixed`；真实前后端混合仓库实测快照经 `.json.gz` 压缩与去噪后由 16 MB 降至约 928 KB。
+- **动态测试义务与 Agics 联动**：解析 Istanbul/V8 JSON、LCOV、Python `coverage.py` JSON，以及 Vitest、Jest、Playwright、pytest JSON 与防 XXE 的 JUnit XML；接入 `agcs check --format json` 信号，被 `G05/G10/G11` 质疑或覆盖率过期的节点降级为 `suspicious`，支持在线 `Waive`（强制人工理由且改代码自动 `stale`）、`Restore` 与手动补录义务。
+- **零内置 LLM 的外接摘要协作**：通过 `pelago annotations todo` 与 `GET /api/annotations/todo` 导出待补写或已过期目标清单，由外部 Coding Agent 生成 `annotations.json` 后通过 `pelago sync --annotations` 回写。
+- **离线报告导出**：按需一键导出防 XSS 的自包含 **PCL HTML** 与 **Markdown** 审阅报告。
 
 ## 边界与取舍
 
-Pelago 不提供模型 API。设计、测试和审查由宿主 Agent 完成，审查报告作为证据导入。确认和接受记录需要真实用户授权，工具尚未提供审查身份认证。
+Pelago v2 不内置任何模型 API，也没有隐式后台文件监听守护进程；分析、摘要回写与证据核销均通过显式命令或界面操作触发。本地服务默认仅绑定 `127.0.0.1` 且无内置身份认证，不面向公网暴露。
 
-PCL 合表用于审阅上下文，不自动执行原有用例，也不把原 Issue 的通过记录计为本次回归通过。测试通过数不能证明输入覆盖或代码覆盖，仍需检查对应的测试与报告。
-
-协作依赖宿主 Git，当前不提供跨克隆实时共同编辑或共享 SQLite 存储。PDF 导出需要额外的 Playwright 与浏览器环境。TeaForge 报告的直接导入、所有技术栈的集成验证尚未提供。
+工具坚持把“代码事实 / 测试期望 / 运行证据”分离：测试通过数不冒充覆盖率，豁免仅允许人工显式记录并绑定指纹。当前暂不提供跨人实时协同编辑或内置 PDF 浏览器渲染，语言分析覆盖 TypeScript/Vue 与 Python，其他语言不在当前版本范围内。
 
 ## 状态与下一步
 
-Pelago 当前处于 v0.1.0 开发阶段，档案、流程和审阅界面已有实现。它延续 TeaForge 的想法，但当前版本的完成状态与验证范围需要独立判断。
+Pelago v2 当前处于 `v2.0.0-alpha.0` 公开阶段，Phase 1–4 全部交付，17 个测试文件共 146 条自动化测试与自身 `agcs check --tier all` 门禁检查均已通过，并在真实全栈混合仓库上完成了端到端可视化实测。
 
-下一步是根据实际审阅反馈继续打磨文档层级、头部信息、操作位置和长测试表的阅读方式。验收依据仍是当前设计、真实执行结果与用户确认。
+下一步重点是在更多真实日常开发仓库中边用边测，继续打磨窄屏响应式与交互细节、校准跨语言调用边解析，并结合反馈规划后续语言分析器扩展。
 
 ## 技术栈
 
-Node.js / TypeScript / Vue 3 / npm Workspaces / Mermaid / Git / HTML + JSON / Host Agent Skill
+Node.js / TypeScript / Vue 3 / Three.js / Python AST / Vitest / npm Workspaces / Git / gzip JSON / AGCS Bridge

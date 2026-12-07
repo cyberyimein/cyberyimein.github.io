@@ -216,9 +216,9 @@
                 "ja-JP": "TeaForge → Pelago：エンジニアリング監督の進化ブランチ"
             },
             "summary": {
-                "zh-CN": "这条分支的出发点是：在 agentic coding 中，人类的作用逐渐从直接编写代码上移到定义需求、判断设计与确认交付。因此，监控需要一种新范式，让人能够沿需求、设计、测试与执行证据审阅 Agent 的工作。TeaForge 从测试证据入手，Pelago 将这条证据链前移到设计与验证全过程。",
-                "en-US": "This branch starts from an idea: in agentic coding, the human role gradually moves from writing code directly to defining requirements, judging designs, and accepting delivery. Monitoring therefore needs a new paradigm that lets people review Agent work through requirements, designs, tests, and execution evidence. TeaForge starts with test evidence; Pelago extends that evidence chain upstream across design and verification.",
-                "ja-JP": "このブランチの出発点は、agentic codingでは人間の役割がコードを直接書くことから、要件の定義、設計の判断、成果物の受け入れへと徐々に上位へ移るという考えだ。そのため、要件・設計・テスト・実行エビデンスをたどってAgentの作業をレビューできる、新しい監視の枠組みが必要になる。TeaForgeはテストの証拠から出発し、Pelagoはその証拠の連鎖を設計・検証の全工程へ広げる。"
+                "zh-CN": "这条分支的出发点是：在 agentic coding 中，人类的作用逐渐从直接编写代码上移到审阅结构变化、判断测试充分性与确认交付。TeaForge 从可审计的测试证据入手，Pelago v2 进一步转向 Code-First：直接从真实代码构建 2D/3D 活架构快照、自动派生测试义务并叠加覆盖率与 Agics 信号核销。",
+                "en-US": "This branch starts from an idea: in agentic coding, the human role shifts from writing every line to reviewing architectural changes, judging test sufficiency, and accepting delivery. TeaForge started with auditable test evidence; Pelago v2 shifts Code-First, turning live source code into 2D/3D architecture snapshots, dynamic test obligations, and Agics-reconciled PCL reports.",
+                "ja-JP": "このブランチの出発点は、agentic coding では人間の役割がコードの直接執筆から構造変化の把握・テスト十分性の判断・成果物受入れへと移るという考えだ。TeaForge は監査可能なテスト証跡から出発し、Pelago v2 は Code-First へ進化して実コードから 2D/3D ライブアーキテクチャ、動的テスト義務、Agics 連携消込と PCL 出力までを一貫して扱う。"
             },
             "origin": {
                 "itemId": "RM-P02",
@@ -238,9 +238,9 @@
                     "ja-JP": "テスト対象、期待値、実測値、実行結果をPCLとレポートにまとめ、テスト合格の根拠を人が確認できるようにする。v0.2.0で当初の目標を達成した。"
                 },
                 "relation": {
-                    "zh-CN": "思路延续 · TeaForge 报告直接导入尚未实现",
-                    "en-US": "Idea continuity · Direct TeaForge report import is not yet implemented",
-                    "ja-JP": "考え方の継承 · TeaForgeレポートの直接取り込みは未実装"
+                    "zh-CN": "理念延续 · 从测试后报告演进为 Code-First 活架构与动态测试义务",
+                    "en-US": "Idea continuity · Evolved from post-test reporting to Code-First live architecture and dynamic test obligations",
+                    "ja-JP": "考え方の継承 · テスト後レポートから Code-First ライブアーキテクチャと動的テスト義務へ進化"
                 }
             },
             "capabilities": [],
@@ -252,19 +252,19 @@
                     "ja-JP": "PELAGO"
                 },
                 "eyebrow": {
-                    "zh-CN": "落点：设计与验证的审阅工作台",
-                    "en-US": "Destination: design and verification workbench",
-                    "ja-JP": "到達点：設計と検証のレビューワークベンチ"
+                    "zh-CN": "落点：Code-First 活架构驾驶舱与动态测试义务引擎",
+                    "en-US": "Destination: Code-First live architecture cockpit & test obligations",
+                    "ja-JP": "到達点：Code-First ライブアーキテクチャ＆動的テスト義務エンジン"
                 },
                 "desc": {
-                    "zh-CN": "在宿主 Git 项目中关联需求、带版本的设计、PCL 与执行证据，为人类确认和审阅提供上下文。v0.1.0 已有 CLI、工作台和宿主 Agent 工作流，审阅体验仍在打磨。",
-                    "en-US": "Links requirements, versioned designs, PCL, and execution evidence in the host Git project, providing context for human confirmation and review. v0.1.0 includes a CLI, workbench, and host Agent workflow; the review experience is still being refined.",
-                    "ja-JP": "ホストGitプロジェクト内で要件、バージョン付き設計、PCL、実行エビデンスを関連付け、人による確認とレビューに必要な文脈を提供する。v0.1.0ではCLI、ワークベンチ、ホストAgentのワークフローを実装済みで、レビュー体験は引き続き改善中だ。"
+                    "zh-CN": "以 TS/Vue 与 Python 混合静态分析构建紧凑 .json.gz 架构快照，在 Three.js 2D/3D 泳道画布中追踪 Diff、语义漂移、覆盖率与 Agics 门禁信号，并按需导出离线 PCL / Markdown 报告。v2.0.0-alpha.0 已完成 Phase 1–4 并公开。",
+                    "en-US": "Builds compact .json.gz snapshots from mixed TS/Vue and Python static analysis, tracks diffs, summary staleness, coverage, and Agics signals in a Three.js 2D/3D cockpit, and exports offline PCL / Markdown reports. Public at v2.0.0-alpha.0 (Phases 1–4).",
+                    "ja-JP": "TS/Vue と Python 混在の静的解析から圧縮 .json.gz スナップショットを生成し、Three.js の 2D/3D コックピットで Diff・要約陳腐化・カバレッジ・Agics 信号を可視化して PCL / Markdown を出力する。v2.0.0-alpha.0（Phase 1–4）を公開済み。"
                 },
                 "status": {
-                    "zh-CN": "EVOLVING",
-                    "en-US": "EVOLVING",
-                    "ja-JP": "EVOLVING"
+                    "zh-CN": "v2 ALPHA PUBLIC",
+                    "en-US": "v2 ALPHA PUBLIC",
+                    "ja-JP": "v2 ALPHA PUBLIC"
                 }
             }
         }
@@ -684,7 +684,7 @@
         {
             "id": "RM-P08",
             "type": "project",
-            "version": "v0.1.0",
+            "version": "v2.0.0-alpha",
             "content": {
                 "cn": "contents/projects/cn/pelago.md",
                 "en": "contents/projects/en/pelago.md",
@@ -696,17 +696,24 @@
                 "ja-JP": "Pelago"
             },
             "desc": {
-                "zh-CN": "延续 TeaForge 的 PCL 思路，将需求、设计、测试准备与执行证据纳入宿主 Git 项目的设计与验证工具。",
-                "en-US": "A design and verification tool continuing TeaForge's PCL approach, keeping requirements, design, test preparation, and execution evidence in the host Git project.",
-                "ja-JP": "TeaForgeのPCLの考え方を引き継ぎ、要件、設計、テスト準備、実行エビデンスをホストGitプロジェクトに保存する設計・検証ツール。"
+                "zh-CN": "面向 AI 编程的 Code-First 活架构驾驶舱与动态测试义务引擎，支持 TS/Vue 与 Python 混合静态分析、Three.js 2D/3D 可视化、Agics 证据核销与 PCL 报告导出。",
+                "en-US": "A Code-First live architecture cockpit and dynamic test obligation engine with TS/Vue + Python static analysis, Three.js 2D/3D visualization, Agics evidence reconciliation, and PCL report export.",
+                "ja-JP": "AI 開発向けの Code-First ライブアーキテクチャ可視化＆動的テスト義務エンジン。TS/Vue・Python 混在解析、Three.js 2D/3D 表示、Agics 連携、PCL 出力に対応する。"
             },
             "percent": null,
             "status": "progress",
+            "statusReason": {
+                "zh-CN": "v2.0.0-alpha.0 已公开并完成 Phase 1–4，146 条自动化测试与自身 agcs 全量门禁通过（旧版归档于 archive/v1）。",
+                "en-US": "Public at v2.0.0-alpha.0 with Phases 1–4 complete; 146 automated tests and self-hosted agcs checks pass (v1 archived on archive/v1).",
+                "ja-JP": "v2.0.0-alpha.0 として Phase 1–4 を公開し、146 件の自動テストと自身の agcs 全ゲート検査を通過（旧版は archive/v1 へ退避）。"
+            },
             "currentFocus": {
-                "zh-CN": "根据实际审阅反馈打磨文档层级、头部信息、操作位置与长测试表阅读。",
-                "en-US": "Refine document hierarchy, header information, action placement, and long-table reading from actual review feedback.",
-                "ja-JP": "実際のレビュー指摘を基に、文書の階層、ヘッダー情報、操作の配置、長いテスト表の読み方を整える。"
-            }
+                "zh-CN": "在更多真实多语言仓库中边用边测，打磨窄屏响应式与交互细节，校准跨语言调用边解析。",
+                "en-US": "Dogfood across more real multi-language repositories, refine narrow-viewport layout and interaction polish, and improve cross-language edge accuracy.",
+                "ja-JP": "実在の多言語リポジトリで継続検証し、狭幅レイアウトや操作の細部とクロス言語エッジ解析を磨く。"
+            },
+            "featured": false,
+            "github": "https://github.com/cyberyimein/Pelago"
         },
         {
             "id": "RM-P09",
