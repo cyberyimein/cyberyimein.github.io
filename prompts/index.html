@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Prompt Spec · CyberYimein</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon.png" />
+    <style>
+        :root {
+            --bg: #ebebeb;
+            --panel: #f6f6f4;
+            --ink: #141414;
+            --dim: #555555;
+            --faint: #888888;
+            --divider: #d2d2ce;
+            --orange: #ff3c00;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            line-height: 1.65;
+            padding: 32px 20px 64px;
+        }
+
+        .sheet {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--panel);
+            border: 1px solid var(--divider);
+            padding: 28px 32px;
+        }
+
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--divider);
+            margin-bottom: 20px;
+        }
+
+        .meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--faint);
+        }
+
+        .doc-path {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            word-break: break-all;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn {
+            appearance: none;
+            background: transparent;
+            border: 1px solid var(--divider);
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 7px 11px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .btn:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+
+        .btn.is-primary {
+            border-color: var(--ink);
+        }
+
+        .btn.is-active {
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+
+        .hint {
+            margin: 0 0 18px;
+            font-size: 11px;
+            color: var(--dim);
+        }
+
+        pre {
+            margin: 0;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid var(--divider);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: inherit;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--ink);
+        }
+
+        .status-error {
+            color: var(--orange);
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px 12px 48px;
+            }
+
+            .sheet {
+                padding: 20px 16px;
+            }
+
+            pre {
+                padding: 14px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="sheet">
+        <div class="topbar">
+            <div class="meta">
+                <span class="eyebrow">AGENT SPEC // RAW MARKDOWN</span>
+                <span class="doc-path" id="doc-path">technical-ppt-ja/SKILL.md</span>
+            </div>
+            <div class="actions">
+                <a class="btn" id="tab-ppt" href="./index.html?doc=ppt">PPT</a>
+                <a class="btn" id="tab-ui" href="./index.html?doc=ui">UI</a>
+                <button type="button" class="btn is-primary" id="copy-url">Copy Raw URL</button>
+                <button type="button" class="btn" id="copy-md">Copy Prompt</button>
+                <a class="btn" id="raw-link" href="./technical-ppt-ja/SKILL.md">Raw .md</a>
+                <a class="btn" href="../index.html">← Index</a>
+            </div>
+        </div>
+        <pre id="content" lang="ja">Loading...</pre>
+    </main>
+
+    <script>
+        (function () {
+            const DOCS = {
+                ppt: {
+                    key: 'ppt',
+                    file: './technical-ppt-ja/SKILL.md',
+                    title: 'PPT Spec',
+                    lang: 'ja',
+                    stripFrontmatter: true
+                },
+                'ppt-ja': {
+                    key: 'ppt',
+                    file: './technical-ppt-ja/SKILL.md',
+                    title: 'PPT Spec',
+                    lang: 'ja',
+                    stripFrontmatter: true
+                },
+                ui: {
+                    key: 'ui',
+                    file: './frontend-design/SKILL.md',
+                    title: 'UI Spec',
+                    lang: 'en',
+                    stripFrontmatter: true
+                },
+                frontend: {
+                    key: 'ui',
+                    file: './frontend-design/SKILL.md',
+                    title: 'UI Spec',
+                    lang: 'en',
+                    stripFrontmatter: true
+                }
+            };
+
+            const params = new URLSearchParams(window.location.search);
+            const rawDoc = (params.get('doc') || 'ppt').trim().toLowerCase();
+            const entry = DOCS[rawDoc] || (/^[a-z0-9-]+$/.test(rawDoc)
+                ? { key: rawDoc, file: './' + rawDoc + '.md', title: rawDoc.toUpperCase() + ' Spec', lang: 'en', stripFrontmatter: false }
+                : DOCS.ppt);
+            const relFile = entry.file;
+            const rawUrl = new URL(relFile, window.location.href).href;
+
+            const docPathEl = document.getElementById('doc-path');
+            const rawLinkEl = document.getElementById('raw-link');
+            const contentEl = document.getElementById('content');
+            const copyUrlBtn = document.getElementById('copy-url');
+            const copyMdBtn = document.getElementById('copy-md');
+            const tabPptEl = document.getElementById('tab-ppt');
+            const tabUiEl = document.getElementById('tab-ui');
+
+            document.title = entry.title + ' · CyberYimein';
+            docPathEl.textContent = rawUrl;
+            rawLinkEl.href = relFile;
+            contentEl.setAttribute('lang', entry.lang);
+            if (entry.key === 'ppt') tabPptEl.classList.add('is-active');
+            if (entry.key === 'ui') tabUiEl.classList.add('is-active');
+
+            let loadedText = '';
+
+            function flashLabel(button, label) {
+                const original = button.textContent;
+                button.textContent = label;
+                setTimeout(() => {
+                    button.textContent = original;
+                }, 1400);
+            }
+
+            copyUrlBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(rawUrl);
+                    flashLabel(copyUrlBtn, 'Copied URL');
+                } catch (_) {
+                    flashLabel(copyUrlBtn, 'Copy Failed');
+                }
+            });
+
+            copyMdBtn.addEventListener('click', async () => {
+                if (!loadedText) return;
+                try {
+                    await navigator.clipboard.writeText(loadedText);
+                    flashLabel(copyMdBtn, 'Copied');
+                } catch (_) {
+                    flashLabel(copyMdBtn, 'Copy Failed');
+                }
+            });
+
+            fetch(relFile, { cache: 'no-cache' })
+                .then((res) => {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.text();
+                })
+                .then((text) => {
+                    loadedText = entry.stripFrontmatter ? text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n\s*/, '') : text;
+                    contentEl.textContent = loadedText;
+                })
+                .catch((err) => {
+                    contentEl.classList.add('status-error');
+                    if (window.location.protocol === 'file:') {
+                        contentEl.textContent = 'Browser blocked fetch() over file://. Click "Raw .md" above or preview via a local HTTP server / GitHub Pages.';
+                    } else {
+                        contentEl.textContent = 'Failed to load ' + relFile + ' (' + err.message + ')';
+                    }
+                });
+        })();
+    </script>
+</body>
+
+</html>

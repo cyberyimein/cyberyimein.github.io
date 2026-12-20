@@ -3065,6 +3065,23 @@ footer a:hover {
     color: var(--orange);
 }
 
+footer .footer-aux-sep {
+    margin: 0 4px;
+    opacity: 0.45;
+}
+
+footer a.footer-aux-link {
+    color: var(--text-faint);
+    font-weight: 400;
+    opacity: 0.6;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+footer a.footer-aux-link:hover {
+    color: var(--orange);
+    opacity: 1;
+}
+
 /* ====== 返回顶部 ====== */
 #backToTop {
     position: fixed;
