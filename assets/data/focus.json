@@ -89,11 +89,28 @@
                 "ORCHESTRATION & INTERACTION",
                 "PHYSICAL AI"
             ],
-            "statusNote": {
-                "zh-CN": "本地原型实验中 · 暂未发布至 GitHub",
-                "en-US": "Local prototyping in progress · Not yet published on GitHub",
-                "ja-JP": "ローカルで試作検証中 · GitHub 未公開"
-            }
+            "records": [
+                {
+                    "itemId": "RM-P10",
+                    "role": "primary",
+                    "title": {
+                        "zh-CN": "TRILOBITE",
+                        "en-US": "TRILOBITE",
+                        "ja-JP": "TRILOBITE"
+                    },
+                    "version": "v0.1.0-rc",
+                    "tag": {
+                        "zh-CN": "阶段整理 · 准备公开",
+                        "en-US": "PREPARING RELEASE",
+                        "ja-JP": "公開準備中"
+                    },
+                    "note": {
+                        "zh-CN": "大脑 / 小脑 / 硬件反射三级具身架构，ManiSkill3 桌面单双臂零样本实测 11/15 通过。",
+                        "en-US": "Tri-tier Brain / Cerebellum / Hardware Reflex runtime; 11/15 zero-shot pass rate on ManiSkill3 single- and dual-arm tabletop tasks.",
+                        "ja-JP": "大脳／小脳／ハードウェア反射の3層身体化ランタイム。ManiSkill3 単腕・双腕卓上タスク 11/15 をゼロショット達成。"
+                    }
+                }
+            ]
         },
         {
             "id": "FC-03",

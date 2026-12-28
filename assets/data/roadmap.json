@@ -748,6 +748,40 @@
             },
             "featured": false,
             "github": "https://github.com/cyberyimein/agics"
+        },
+        {
+            "id": "RM-P10",
+            "type": "project",
+            "version": "v0.1.0-rc",
+            "content": {
+                "cn": "contents/projects/cn/trilobite.md",
+                "en": "contents/projects/en/trilobite.md",
+                "jp": "contents/projects/jp/trilobite.md"
+            },
+            "title": {
+                "zh-CN": "TRILOBITE",
+                "en-US": "TRILOBITE",
+                "ja-JP": "TRILOBITE"
+            },
+            "desc": {
+                "zh-CN": "三级具身神经架构与多义体编排引擎（大脑 / 小脑 / 硬件反射），统一单/双臂运行时在 ManiSkill3 零样本实测 11/15 通过。",
+                "en-US": "A tri-tier embodied control and limb orchestration engine (Brain / Cerebellum / Hardware Reflex) with a unified single- and dual-arm runtime passing 11/15 ManiSkill3 tabletop tasks zero-shot.",
+                "ja-JP": "3層身体化ニューラルアーキテクチャと多義体オーケストレーションエンジン。単腕・双腕統合ランタイムで ManiSkill3 卓上タスク 11/15 をゼロショット達成。"
+            },
+            "percent": null,
+            "status": "progress",
+            "statusReason": {
+                "zh-CN": "已完成统一单/双臂架构重构与 ManiSkill3 11/15 零样本阶段性基线（129 TS + 202 Python 测试通过），正在整理公开至 GitHub。",
+                "en-US": "Unified single/dual-arm runtime and 11/15 zero-shot ManiSkill3 baseline complete (129 TS + 202 Python tests pass); preparing public GitHub release.",
+                "ja-JP": "単腕・双腕統合ランタイムと ManiSkill3 11/15 ゼロショットベースラインを確立（TS 129件＋Python 202件テスト通過）。GitHub 公開準備中。"
+            },
+            "currentFocus": {
+                "zh-CN": "抽象义体适配层以扩展多形态机器人，并打通远程大脑与上层 Agent Harness / Skill 体系的切换闭环。",
+                "en-US": "Formalize the Embodiment Adapter for additional robot morphologies and connect the remote Brain to upper Agent Harness and Skill workflows.",
+                "ja-JP": "多形態ロボット向けの義体アダプタ層を抽象化し、遠隔 Brain と上位 Agent Harness／Skill 体系の連携を検証する。"
+            },
+            "featured": false,
+            "github": "https://github.com/cyberyimein/trilobite"
         }
     ]
 }

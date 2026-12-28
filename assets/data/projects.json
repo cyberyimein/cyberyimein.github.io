@@ -1,5 +1,52 @@
 [
 	{
+		"id": "trilobite",
+		"content": {
+			"cn": "contents/projects/cn/trilobite.md",
+			"en": "contents/projects/en/trilobite.md",
+			"jp": "contents/projects/jp/trilobite.md"
+		},
+		"name": {
+			"zh-CN": "Trilobite",
+			"en-US": "Trilobite",
+			"ja-JP": "Trilobite"
+		},
+		"description": {
+			"zh-CN": "面向物理 AI 与具身 Agent 的三级控制编排引擎（大脑 / 小脑 / 硬件反射），支持统一单/双臂桌面运行时，ManiSkill3 官方桌面题零样本实测 11/15 通过。",
+			"en-US": "A tri-tier embodied control and limb orchestration engine (Brain / Cerebellum / Hardware Reflex) with a unified single- and dual-arm runtime, passing 11/15 official ManiSkill3 tabletop tasks zero-shot.",
+			"ja-JP": "Physical AI・身体化 Agent 向けの3層制御オーケストレーションエンジン（大脳／小脳／ハードウェア反射）。単腕・双腕統合ランタイムで ManiSkill3 公式卓上タスク 11/15 をゼロショット達成。"
+		},
+		"repo": "https://github.com/cyberyimein/trilobite",
+		"url": "https://github.com/cyberyimein/trilobite",
+		"tags": [
+			{
+				"zh-CN": "物理 AI",
+				"en-US": "Physical AI",
+				"ja-JP": "Physical AI"
+			},
+			{
+				"zh-CN": "三级神经架构",
+				"en-US": "Tri-Tier Control",
+				"ja-JP": "3層制御"
+			},
+			{
+				"zh-CN": "双臂协同",
+				"en-US": "Dual-Arm Runtime",
+				"ja-JP": "双腕協調"
+			}
+		],
+		"tech": [
+			"TypeScript",
+			"Python",
+			"FastAPI",
+			"WebSocket",
+			"ManiSkill3",
+			"SAPIEN"
+		],
+		"featured": false,
+		"status": "active"
+	},
+	{
 		"id": "agics",
 		"content": {
 			"cn": "contents/projects/cn/agics.md",

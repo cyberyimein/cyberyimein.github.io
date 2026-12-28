@@ -13,6 +13,7 @@ This repository contains the source for my personal homepage. It presents a publ
 
 | Project | Summary | Tags | Links |
 | --- | --- | --- | --- |
+| Trilobite | A tri-tier embodied control and limb orchestration engine (Brain / Cerebellum / Hardware Reflex) with a unified single- and dual-arm runtime, passing 11/15 official ManiSkill3 tabletop tasks zero-shot. | Physical AI / Tri-Tier Control / Dual-Arm Runtime | [Repo](https://github.com/cyberyimein/trilobite) |
 | Agics | An integrity gate CLI (`agcs`) for TypeScript/Vue and Python repositories, using G01–G11 gates, ratchet baselines, and spec coverage checks to prevent false-green tests. | Quality Gates / Ratchet Baseline / Agent Skill | [Repo](https://github.com/cyberyimein/agics) |
 | Pelago | A Code-First live architecture cockpit and dynamic test obligation engine with TS/Vue + Python static analysis, Three.js 2D/3D visualization, Agics evidence reconciliation, and PCL export. | Live Architecture / Test Obligations / PCL & AGCS | [Repo](https://github.com/cyberyimein/Pelago) |
 | Meganeura | A functional v0.1.0 Agent Runtime demo with REST/MCP capability delegation, an internal know-how vault, and a native macOS gateway for browser and Blender execution. | Agent Runtime / MCP / FastAPI / SwiftUI | [Repo](https://github.com/cyberyimein/Meganeura) |
@@ -27,6 +28,7 @@ This repository contains the source for my personal homepage. It presents a publ
 
 ### Current Focus
 
+- TRILOBITE (v0.1.0-rc): Tri-tier embodied control and limb orchestration engine (Brain / Cerebellum / Hardware Reflex). Unified single- and dual-arm runtime passes 11/15 official ManiSkill3 tabletop tasks zero-shot (129 TS + 202 Python tests pass); preparing public GitHub release. Next work covers Embodiment Adapters and remote Brain + Agent Harness / Skill switching.
 - AGICS (v0.1.0): Public MIT release of the `agcs` quality and test gate CLI (G01–G11, ratchet baselines, spec checks, bundled skill). Next work covers real-repo calibration and Phase 2 dependency-graph gates (G12–G18).
 - PELAGO (v2.0.0-alpha.0): Public Code-First reshape (Phases 1–4 complete, 146 tests + self-hosted `agcs` pass; v1 archived on `archive/v1`). Supports TS/Vue + Python mixed repos, compact `.json.gz` snapshots, Three.js 2D/3D subsystem islands, dynamic test obligations with Agics bridge, and offline PCL HTML/Markdown export. Wander groups TeaForge → Pelago in an expandable stack, separate from the AnomaloHaris evolution branch.
 - MEGANEURA (v0.1.0): Public functional demo; backend, Web, and Gateway CI checks pass. Next work covers Blender recovery, native packaging, and production identity.
