@@ -455,9 +455,9 @@
 			"ja-JP": "Urus"
 		},
 		"description": {
-			"zh-CN": "面向美股股票与 ETF 的研究与决策辅助系统，把数据、技术指标、期权结构与可选 Agent 分析纳入可追溯工作流。",
-			"en-US": "A US equity research and decision-support system that brings data, technical indicators, option structure, and optional Agent analysis into a traceable workflow.",
-			"ja-JP": "米国株と ETF のリサーチ・意思決定支援システム。データ、テクニカル指標、オプション構造、任意の Agent 分析を追跡可能なワークフローにまとめる。"
+			"zh-CN": "我用 Urus 在收盘后筛选美股和 ETF，盘中跟踪判断何时成立、何时失效。GitHub 仅公开部分工程源码。",
+			"en-US": "I use Urus to shortlist US stocks and ETFs after the close and track confirmations and invalidations during trading. GitHub hosts selected source files.",
+			"ja-JP": "Urusで引け後に米国株とETFの注目銘柄を絞り込み、取引中に見立てが裏付けられた場面や崩れた場面を追う。GitHubではソースコードの一部を公開している。"
 		},
 		"repo": "https://github.com/cyberyimein/Urus",
 		"url": "https://github.com/cyberyimein/Urus",
@@ -473,12 +473,12 @@
 				"ja-JP": "FastAPI + Vue"
 			},
 			{
-				"zh-CN": "Agent Decision",
-				"en-US": "Agent Decision",
-				"ja-JP": "Agent Decision"
+				"zh-CN": "Intraday Review",
+				"en-US": "Intraday Review",
+				"ja-JP": "取引時間中の検証"
 			}
 		],
-		"tech": ["Python", "FastAPI", "Vue 3", "TypeScript", "SQLAlchemy", "Moomoo OpenD", "OpenRouter"],
+		"tech": ["Python", "FastAPI", "Vue 3", "TypeScript", "SQLAlchemy", "Moomoo OpenD"],
 		"featured": false,
 		"status": "active",
 		"createdAt": "2026-08-18"

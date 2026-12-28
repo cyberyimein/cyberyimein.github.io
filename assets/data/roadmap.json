@@ -10,7 +10,7 @@
                 "ja-JP": "Agent Harness の進化ブランチ"
             },
             "summary": {
-                "zh-CN": "不起眼的工具验证没有消失。联网、隔离执行、知识检索与环境感知先汇流为 Anomalo Harness；Urus 将它特化为股票研究 Agent，Meganeura 则沿企业受控执行与 Know-how 隔离继续演化。",
+                "zh-CN": "不起眼的工具验证没有消失。联网、隔离执行、知识检索与环境感知先汇流为 Anomalo Harness；Urus 将它用于股票研究，Meganeura 则沿企业受控执行与 Know-how 隔离继续演化。",
                 "en-US": "Small tool validations did not disappear. Web access, isolated execution, retrieval, and environmental sensing converge in the Anomalo Harness; Urus specializes it for stock research, while Meganeura takes it toward governed enterprise execution and know-how isolation.",
                 "ja-JP": "目立たないツール検証は消えなかった。Web 接続、分離実行、検索、環境センシングが Anomalo Harness に合流し、Urus は株式リサーチ向けに特化する。Meganeura は企業向けの統制された実行と Know-how 分離へ発展させている。"
             },
@@ -167,14 +167,14 @@
                         "ja-JP": "URUS"
                     },
                     "eyebrow": {
-                        "zh-CN": "股票研究特化 Agent",
-                        "en-US": "Stock-research Agent",
-                        "ja-JP": "株式リサーチ特化 Agent"
+                        "zh-CN": "美股研究工作台",
+                        "en-US": "US equity research workspace",
+                        "ja-JP": "米国株リサーチ環境"
                     },
                     "desc": {
-                        "zh-CN": "基于 Anomalo 的事件驱动 Harness，把市场与宏观数据、技术指标、期权结构、冻结证据和只读 Agent 工具编排成可复盘的美股研究工作流。",
-                        "en-US": "Builds on Anomalo's event-driven Harness, arranging market and macro data, technical indicators, option structure, frozen evidence, and read-only Agent tools into a reviewable US-equity research workflow.",
-                        "ja-JP": "Anomalo のイベント駆動 Harness を基盤に、市場・マクロデータ、テクニカル指標、オプション構造、凍結した証拠、読み取り専用 Agent ツールを、再検証可能な米国株リサーチワークフローへまとめる。"
+                        "zh-CN": "日结和盘中分析都保留当时可用的数据。需要进一步研究时，我可以选取材料，手动发起远程 AI 分析。",
+                        "en-US": "Urus preserves the data available at the close and during trading. I can select material and explicitly request remote AI analysis.",
+                        "ja-JP": "引け後も取引中も、判断時点で使えたデータを保存する。必要に応じて資料を選び、手動で外部AIに分析を依頼できる。"
                     },
                     "status": {
                         "zh-CN": "EVOLVING",
@@ -633,16 +633,16 @@
                 "ja-JP": "URUS"
             },
             "desc": {
-                "zh-CN": "把市场数据、技术指标、期权结构与可选 Agent 分析纳入可追溯工作流的美股研究与决策辅助系统。",
-                "en-US": "A US equity research and decision-support system that brings market data, technical indicators, option structure, and optional Agent analysis into a traceable workflow.",
-                "ja-JP": "市場データ、テクニカル指標、オプション構造、任意の Agent 分析を追跡可能なワークフローにまとめる米国株リサーチ・意思決定支援システム。"
+                "zh-CN": "我用 Urus 在收盘后筛选美股和 ETF，盘中跟踪判断何时成立、何时失效。GitHub 仅公开部分工程源码。",
+                "en-US": "I use Urus to shortlist US stocks and ETFs after the close and track confirmations and invalidations during trading. GitHub hosts selected source files.",
+                "ja-JP": "Urusで引け後に米国株とETFの注目銘柄を絞り込み、取引中に見立てが裏付けられた場面や崩れた場面を追う。GitHubではソースコードの一部を公開している。"
             },
             "percent": null,
             "status": "progress",
             "currentFocus": {
-                "zh-CN": "实现 3B 个股事件与财务摘要，扩展行业基准和关注列表，并继续完善历史归档与动态期权模型。",
-                "en-US": "Implement 3B company-event and financial summaries, extend sector benchmarks and the watchlist, and improve historical archives and dynamic option models.",
-                "ja-JP": "3B の企業イベントと財務要約を実装し、セクターベンチマークとウォッチリストを広げ、履歴アーカイブと動的なオプションモデルを改善する。"
+                "zh-CN": "对照同期可比标的，检验观察名单的后续表现，单独记录数据不足的样本。",
+                "en-US": "Compare watchlist outcomes with similar stocks over the same period and track cases with insufficient data separately.",
+                "ja-JP": "注目銘柄のその後の値動きを同じ期間の比較対象銘柄と照らし合わせ、データ不足の事例を別に記録する。"
             },
             "github": "https://github.com/cyberyimein/Urus",
             "featured": false
